@@ -1,0 +1,48 @@
+Database: pgr_teste
+Query: benchmarks/queries/DashboardIndicators.sql
+
+                                                                                   QUERY PLAN
+--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=479.11..479.21 rows=40 width=121) (actual time=0.435..0.439 rows=12 loops=1)
+   Sort Key: dates.periodo DESC, i.id
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=104
+   InitPlan 1 (returns $0)
+     ->  HashAggregate  (cost=0.75..0.85 rows=10 width=4) (actual time=0.122..0.124 rows=3 loops=1)
+           Group Key: dashboard_snapshot.periodo
+           Batches: 1  Memory Usage: 24kB
+           Buffers: shared hit=3
+           ->  Limit  (cost=0.29..0.62 rows=10 width=12) (actual time=0.107..0.110 rows=10 loops=1)
+                 Buffers: shared hit=3
+                 ->  Index Only Scan using ix_snapshot_planta_periodo_id on dashboard_snapshot  (cost=0.29..33.68 rows=994 width=12) (actual time=0.106..0.108 rows=10 loops=1)
+                       Index Cond: (planta_id = 1)
+                       Heap Fetches: 0
+                       Buffers: shared hit=3
+   ->  Nested Loop Left Join  (cost=0.83..477.20 rows=40 width=121) (actual time=0.232..0.368 rows=12 loops=1)
+         Buffers: shared hit=98
+         ->  Nested Loop Left Join  (cost=0.42..219.03 rows=40 width=153) (actual time=0.193..0.248 rows=12 loops=1)
+               Buffers: shared hit=51
+               ->  Nested Loop  (cost=0.00..1.65 rows=40 width=40) (actual time=0.155..0.164 rows=12 loops=1)
+                     Buffers: shared hit=4
+                     ->  Function Scan on unnest dates  (cost=0.00..0.10 rows=10 width=4) (actual time=0.138..0.139 rows=3 loops=1)
+                           Buffers: shared hit=3
+                     ->  Materialize  (cost=0.00..1.06 rows=4 width=36) (actual time=0.005..0.007 rows=4 loops=3)
+                           Buffers: shared hit=1
+                           ->  Seq Scan on indicador i  (cost=0.00..1.04 rows=4 width=36) (actual time=0.009..0.011 rows=4 loops=1)
+                                 Filter: ativo
+                                 Buffers: shared hit=1
+               ->  Limit  (cost=0.41..5.42 rows=1 width=113) (actual time=0.006..0.006 rows=1 loops=12)
+                     Buffers: shared hit=47
+                     ->  Index Scan using ix_valor_planta_periodo_indicador on indicador_valor  (cost=0.41..20.45 rows=4 width=113) (actual time=0.006..0.006 rows=1 loops=12)
+                           Index Cond: ((planta_id = 1) AND (periodo = dates.periodo) AND (indicador_id = i.id))
+                           Buffers: shared hit=47
+         ->  Limit  (cost=0.41..6.43 rows=1 width=10) (actual time=0.008..0.008 rows=1 loops=12)
+               Buffers: shared hit=47
+               ->  Index Scan using ix_meta_planta_indicador_periodo_tipo on meta_indicador  (cost=0.41..12.45 rows=2 width=10) (actual time=0.008..0.008 rows=1 loops=12)
+                     Index Cond: ((planta_id = 1) AND (indicador_id = i.id) AND (periodo = dates.periodo) AND ((tipo_periodo)::text = 'DIA'::text))
+                     Buffers: shared hit=47
+ Planning:
+   Buffers: shared hit=345
+ Planning Time: 2.296 ms
+ Execution Time: 0.629 ms
+(42 rows)

@@ -1,0 +1,11 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/CrDigital.Api/CrDigital.Api.csproj" />
+    <Project Path="src/CrDigital.Core/CrDigital.Core.csproj" />
+    <Project Path="src/CrDigital.Infrastructure/CrDigital.Infrastructure.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/CrDigital.IntegrationTests/CrDigital.IntegrationTests.csproj" />
+    <Project Path="tests/CrDigital.UnitTests/CrDigital.UnitTests.csproj" />
+  </Folder>
+</Solution>

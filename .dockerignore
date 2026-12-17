@@ -1,0 +1,14 @@
+.git
+.tools
+.artifacts
+**/bin
+**/obj
+**/node_modules
+**/dist
+**/TestResults
+**/test-results
+**/playwright-report
+web
+tests
+referencia
+benchmarks

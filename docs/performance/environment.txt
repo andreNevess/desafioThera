@@ -1,0 +1,50 @@
+PostgreSQL
+PostgreSQL 16.16 on x86_64-pc-linux-musl, compiled by gcc (Alpine 15.2.0) 15.2.0, 64-bit
+
+Candidate indexes
+comentario|comentario_pkey|CREATE UNIQUE INDEX comentario_pkey ON public.comentario USING btree (id)
+comentario|ix_comentario_entidade_data|CREATE INDEX ix_comentario_entidade_data ON public.comentario USING btree (entidade_tipo, entidade_id, criado_em DESC, id DESC)
+dashboard_snapshot|dashboard_snapshot_pkey|CREATE UNIQUE INDEX dashboard_snapshot_pkey ON public.dashboard_snapshot USING btree (id)
+dashboard_snapshot|ix_snapshot_planta_periodo_id|CREATE INDEX ix_snapshot_planta_periodo_id ON public.dashboard_snapshot USING btree (planta_id, periodo DESC, id DESC)
+escalonamento|escalonamento_pkey|CREATE UNIQUE INDEX escalonamento_pkey ON public.escalonamento USING btree (id)
+escalonamento|ix_escalonamento_piap|CREATE INDEX ix_escalonamento_piap ON public.escalonamento USING btree (piap_id, id)
+indicador|indicador_pkey|CREATE UNIQUE INDEX indicador_pkey ON public.indicador USING btree (id)
+indicador_valor|indicador_valor_pkey|CREATE UNIQUE INDEX indicador_valor_pkey ON public.indicador_valor USING btree (id)
+indicador_valor|ix_valor_planta_periodo_indicador|CREATE INDEX ix_valor_planta_periodo_indicador ON public.indicador_valor USING btree (planta_id, periodo, indicador_id, id DESC)
+indicador_valor|ix_valor_reuniao|CREATE INDEX ix_valor_reuniao ON public.indicador_valor USING btree (reuniao_id, indicador_id, id DESC)
+meta_indicador|ix_meta_planta_indicador_periodo_tipo|CREATE INDEX ix_meta_planta_indicador_periodo_tipo ON public.meta_indicador USING btree (planta_id, indicador_id, periodo, tipo_periodo, id DESC)
+meta_indicador|meta_indicador_pkey|CREATE UNIQUE INDEX meta_indicador_pkey ON public.meta_indicador USING btree (id)
+pessoa|pessoa_pkey|CREATE UNIQUE INDEX pessoa_pkey ON public.pessoa USING btree (id)
+piap|ix_piap_planta|CREATE INDEX ix_piap_planta ON public.piap USING btree (planta_id, id)
+piap|ix_piap_reuniao|CREATE INDEX ix_piap_reuniao ON public.piap USING btree (reuniao_id, id)
+piap|piap_pkey|CREATE UNIQUE INDEX piap_pkey ON public.piap USING btree (id)
+pilar|pilar_pkey|CREATE UNIQUE INDEX pilar_pkey ON public.pilar USING btree (id)
+plano_acao|ix_plano_reuniao|CREATE INDEX ix_plano_reuniao ON public.plano_acao USING btree (reuniao_id, id)
+plano_acao|plano_acao_pkey|CREATE UNIQUE INDEX plano_acao_pkey ON public.plano_acao USING btree (id)
+planta|planta_codigo_key|CREATE UNIQUE INDEX planta_codigo_key ON public.planta USING btree (codigo)
+planta|planta_pkey|CREATE UNIQUE INDEX planta_pkey ON public.planta USING btree (id)
+reuniao|ix_reuniao_planta_id|CREATE INDEX ix_reuniao_planta_id ON public.reuniao USING btree (planta_id, id)
+reuniao|ix_reuniao_planta_nivel_id|CREATE INDEX ix_reuniao_planta_nivel_id ON public.reuniao USING btree (planta_id, nivel, id)
+reuniao|reuniao_pkey|CREATE UNIQUE INDEX reuniao_pkey ON public.reuniao USING btree (id)
+reuniao_pilar|reuniao_pilar_pkey|CREATE UNIQUE INDEX reuniao_pilar_pkey ON public.reuniao_pilar USING btree (reuniao_id, pilar_id)
+reuniao_usuario|reuniao_usuario_pkey|CREATE UNIQUE INDEX reuniao_usuario_pkey ON public.reuniao_usuario USING btree (reuniao_id, pessoa_id)
+
+Baseline indexes
+comentario|comentario_pkey|CREATE UNIQUE INDEX comentario_pkey ON public.comentario USING btree (id)
+dashboard_snapshot|dashboard_snapshot_pkey|CREATE UNIQUE INDEX dashboard_snapshot_pkey ON public.dashboard_snapshot USING btree (id)
+escalonamento|escalonamento_pkey|CREATE UNIQUE INDEX escalonamento_pkey ON public.escalonamento USING btree (id)
+indicador|indicador_pkey|CREATE UNIQUE INDEX indicador_pkey ON public.indicador USING btree (id)
+indicador_valor|indicador_valor_pkey|CREATE UNIQUE INDEX indicador_valor_pkey ON public.indicador_valor USING btree (id)
+meta_indicador|meta_indicador_pkey|CREATE UNIQUE INDEX meta_indicador_pkey ON public.meta_indicador USING btree (id)
+pessoa|pessoa_pkey|CREATE UNIQUE INDEX pessoa_pkey ON public.pessoa USING btree (id)
+piap|piap_pkey|CREATE UNIQUE INDEX piap_pkey ON public.piap USING btree (id)
+pilar|pilar_pkey|CREATE UNIQUE INDEX pilar_pkey ON public.pilar USING btree (id)
+plano_acao|plano_acao_pkey|CREATE UNIQUE INDEX plano_acao_pkey ON public.plano_acao USING btree (id)
+planta|planta_codigo_key|CREATE UNIQUE INDEX planta_codigo_key ON public.planta USING btree (codigo)
+planta|planta_pkey|CREATE UNIQUE INDEX planta_pkey ON public.planta USING btree (id)
+reuniao|reuniao_pkey|CREATE UNIQUE INDEX reuniao_pkey ON public.reuniao USING btree (id)
+reuniao_pilar|reuniao_pilar_pkey|CREATE UNIQUE INDEX reuniao_pilar_pkey ON public.reuniao_pilar USING btree (reuniao_id, pilar_id)
+reuniao_usuario|reuniao_usuario_pkey|CREATE UNIQUE INDEX reuniao_usuario_pkey ON public.reuniao_usuario USING btree (reuniao_id, pessoa_id)
+
+SDK
+10.0.405

@@ -1,0 +1,29 @@
+Database: pgr_baseline
+Query: benchmarks/queries/Comments.sql
+
+                                                               QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------------
+ WindowAgg  (cost=988.67..988.81 rows=6 width=175) (actual time=13.321..13.334 rows=8 loops=1)
+   Run Condition: (row_number() OVER (?) <= 5)
+   Buffers: shared hit=553
+   ->  Sort  (cost=988.67..988.69 rows=6 width=167) (actual time=13.294..13.297 rows=8 loops=1)
+         Sort Key: c.entidade_id, c.criado_em DESC, c.id DESC
+         Sort Method: quicksort  Memory: 26kB
+         Buffers: shared hit=553
+         ->  Hash Left Join  (cost=7.08..988.60 rows=6 width=167) (actual time=0.350..13.232 rows=8 loops=1)
+               Hash Cond: (c.pessoa_id = p.id)
+               Buffers: shared hit=547
+               ->  Seq Scan on comentario c  (cost=0.03..981.53 rows=6 width=142) (actual time=0.245..13.102 rows=8 loops=1)
+                     Filter: (((entidade_tipo)::text = 'PIAP'::text) AND (entidade_id = ANY ('{1,2,3,4,5,6,7,8,9,10,11,12}'::bigint[])))
+                     Rows Removed by Filter: 24992
+                     Buffers: shared hit=544
+               ->  Hash  (cost=4.80..4.80 rows=180 width=29) (actual time=0.081..0.082 rows=180 loops=1)
+                     Buckets: 1024  Batches: 1  Memory Usage: 20kB
+                     Buffers: shared hit=3
+                     ->  Seq Scan on pessoa p  (cost=0.00..4.80 rows=180 width=29) (actual time=0.006..0.028 rows=180 loops=1)
+                           Buffers: shared hit=3
+ Planning:
+   Buffers: shared hit=257
+ Planning Time: 1.954 ms
+ Execution Time: 13.451 ms
+(23 rows)

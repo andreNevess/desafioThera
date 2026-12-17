@@ -1,0 +1,45 @@
+Database: pgr_teste
+Query: benchmarks/queries/Meetings.sql
+
+                                                                           QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Nested Loop Left Join  (cost=26.53..354.63 rows=13 width=211) (actual time=10.841..10.988 rows=13 loops=1)
+   Buffers: shared hit=112
+   ->  Nested Loop Left Join  (cost=18.22..246.30 rows=13 width=207) (actual time=10.809..10.921 rows=13 loops=1)
+         Buffers: shared hit=73
+         ->  Nested Loop Left Join  (cost=13.92..190.08 rows=13 width=203) (actual time=10.748..10.835 rows=13 loops=1)
+               Buffers: shared hit=46
+               ->  Nested Loop Left Join  (cost=0.29..12.53 rows=13 width=195) (actual time=10.699..10.733 rows=13 loops=1)
+                     Join Filter: (p.id = r.planta_id)
+                     Buffers: shared hit=7
+                     ->  Limit  (cost=0.29..9.19 rows=13 width=165) (actual time=10.661..10.687 rows=13 loops=1)
+                           Buffers: shared hit=6
+                           ->  Index Scan using reuniao_pkey on reuniao r  (cost=0.29..1109.29 rows=1619 width=165) (actual time=10.659..10.683 rows=13 loops=1)
+                                 Filter: (planta_id = 1)
+                                 Rows Removed by Filter: 111
+                                 Buffers: shared hit=6
+                     ->  Materialize  (cost=0.00..1.18 rows=12 width=34) (actual time=0.002..0.002 rows=1 loops=13)
+                           Buffers: shared hit=1
+                           ->  Seq Scan on planta p  (cost=0.00..1.12 rows=12 width=34) (actual time=0.017..0.017 rows=1 loops=1)
+                                 Buffers: shared hit=1
+               ->  Aggregate  (cost=13.63..13.65 rows=1 width=8) (actual time=0.007..0.007 rows=1 loops=13)
+                     Buffers: shared hit=39
+                     ->  Index Scan using reuniao_usuario_pkey on reuniao_usuario  (cost=0.29..13.61 rows=4 width=1) (actual time=0.004..0.005 rows=4 loops=13)
+                           Index Cond: (reuniao_id = r.id)
+                           Buffers: shared hit=39
+         ->  Aggregate  (cost=4.30..4.32 rows=1 width=4) (actual time=0.006..0.006 rows=1 loops=13)
+               Buffers: shared hit=27
+               ->  Index Only Scan using ix_piap_reuniao on piap  (cost=0.28..4.30 rows=1 width=0) (actual time=0.005..0.005 rows=1 loops=13)
+                     Index Cond: (reuniao_id = r.id)
+                     Heap Fetches: 0
+                     Buffers: shared hit=27
+   ->  Aggregate  (cost=8.31..8.32 rows=1 width=4) (actual time=0.004..0.004 rows=1 loops=13)
+         Buffers: shared hit=39
+         ->  Index Scan using ix_plano_reuniao on plano_acao  (cost=0.29..8.30 rows=1 width=12) (actual time=0.003..0.003 rows=1 loops=13)
+               Index Cond: (reuniao_id = r.id)
+               Buffers: shared hit=39
+ Planning:
+   Buffers: shared hit=422
+ Planning Time: 2.938 ms
+ Execution Time: 11.180 ms
+(39 rows)

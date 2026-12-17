@@ -1,0 +1,58 @@
+Database: pgr_baseline
+Query: benchmarks/queries/DashboardIndicators.sql
+
+                                                                                 QUERY PLAN
+-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------
+ Sort  (cost=92218.04..92218.14 rows=40 width=121) (actual time=170.715..170.725 rows=12 loops=1)
+   Sort Key: dates.periodo DESC, i.id
+   Sort Method: quicksort  Memory: 26kB
+   Buffers: shared hit=9019
+   InitPlan 1 (returns $0)
+     ->  Unique  (cost=480.77..480.82 rows=10 width=4) (actual time=2.541..2.549 rows=3 loops=1)
+           Buffers: shared hit=312
+           ->  Sort  (cost=480.77..480.80 rows=10 width=4) (actual time=2.537..2.541 rows=10 loops=1)
+                 Sort Key: selected.periodo
+                 Sort Method: quicksort  Memory: 25kB
+                 Buffers: shared hit=312
+                 ->  Subquery Scan on selected  (cost=480.48..480.60 rows=10 width=4) (actual time=2.511..2.518 rows=10 loops=1)
+                       Buffers: shared hit=312
+                       ->  Limit  (cost=480.48..480.50 rows=10 width=12) (actual time=2.507..2.511 rows=10 loops=1)
+                             Buffers: shared hit=312
+                             ->  Sort  (cost=480.48..482.96 rows=994 width=12) (actual time=2.501..2.503 rows=10 loops=1)
+                                   Sort Key: dashboard_snapshot.periodo DESC, dashboard_snapshot.id DESC
+                                   Sort Method: top-N heapsort  Memory: 25kB
+                                   Buffers: shared hit=312
+                                   ->  Seq Scan on dashboard_snapshot  (cost=0.00..459.00 rows=994 width=12) (actual time=0.084..2.300 rows=994 loops=1)
+                                         Filter: (planta_id = 1)
+                                         Rows Removed by Filter: 11006
+                                         Buffers: shared hit=309
+   ->  Nested Loop Left Join  (cost=0.58..91736.15 rows=40 width=121) (actual time=32.671..170.451 rows=12 loops=1)
+         Buffers: shared hit=9013
+         ->  Nested Loop Left Join  (cost=0.29..36003.65 rows=40 width=153) (actual time=14.649..56.642 rows=12 loops=1)
+               Buffers: shared hit=4298
+               ->  Nested Loop  (cost=0.00..1.65 rows=40 width=40) (actual time=2.627..2.697 rows=12 loops=1)
+                     Buffers: shared hit=313
+                     ->  Function Scan on unnest dates  (cost=0.00..0.10 rows=10 width=4) (actual time=2.587..2.590 rows=3 loops=1)
+                           Buffers: shared hit=312
+                     ->  Materialize  (cost=0.00..1.06 rows=4 width=36) (actual time=0.012..0.024 rows=4 loops=3)
+                           Buffers: shared hit=1
+                           ->  Seq Scan on indicador i  (cost=0.00..1.04 rows=4 width=36) (actual time=0.015..0.028 rows=4 loops=1)
+                                 Filter: ativo
+                                 Buffers: shared hit=1
+               ->  Limit  (cost=0.29..900.04 rows=1 width=113) (actual time=4.487..4.487 rows=1 loops=12)
+                     Buffers: shared hit=3985
+                     ->  Index Scan Backward using indicador_valor_pkey on indicador_valor  (cost=0.29..3599.29 rows=4 width=113) (actual time=4.482..4.482 rows=1 loops=12)
+                           Filter: ((planta_id = 1) AND (periodo = dates.periodo) AND (indicador_id = i.id))
+                           Rows Removed by Filter: 12137
+                           Buffers: shared hit=3985
+         ->  Limit  (cost=0.29..1393.29 rows=1 width=10) (actual time=9.468..9.469 rows=1 loops=12)
+               Buffers: shared hit=4715
+               ->  Index Scan Backward using meta_indicador_pkey on meta_indicador  (cost=0.29..2786.29 rows=2 width=10) (actual time=9.464..9.464 rows=1 loops=12)
+                     Filter: ((planta_id = 1) AND (periodo = dates.periodo) AND (indicador_id = i.id) AND ((tipo_periodo)::text = 'DIA'::text))
+                     Rows Removed by Filter: 30353
+                     Buffers: shared hit=4715
+ Planning:
+   Buffers: shared hit=245
+ Planning Time: 11.915 ms
+ Execution Time: 171.115 ms
+(52 rows)
